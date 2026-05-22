@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>د. فتحي سالم | الصفحة الأكاديمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep-blue: #0d2044;
+    --royal: #1a3a6b;
+    --gold: #c9a227;
+    --gold-light: #e8c456;
+    --cream: #f5f0e8;
+    --off-white: #faf8f4;
+    --text-dark: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: rgba(201,162,39,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 60%, #1f4e8c 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,162,39,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+
+  /* geometric pattern overlay */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(201,162,39,0.04) 30px, rgba(201,162,39,0.04) 31px),
+      repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(201,162,39,0.04) 30px, rgba(201,162,39,0.04) 31px);
+    pointer-events: none;
+  }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+    background: rgba(10,22,40,0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    padding: 5rem 4rem 4rem;
+  }
+
+  .hero-avatar {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #8b6914 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Amiri', serif;
+    font-size: 4rem;
+    color: white;
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.3), 0 0 0 8px rgba(201,162,39,0.1), 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,162,39,0.15);
+    border: 1px solid rgba(201,162,39,0.4);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: 3.2rem;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    animation: slideUp 0.8s ease 0.1s both;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    animation: slideUp 0.8s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    animation: slideUp 0.8s ease 0.3s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---- MAIN LAYOUT ---- */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--navy), var(--royal));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(10,22,40,0.2);
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, var(--gold));
+    opacity: 0.4;
+  }
+
+  /* ---- NEWS GRID ---- */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .news-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .news-card.featured {
+    grid-row: span 2;
+  }
+
+  .news-card-img {
+    height: 220px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .news-card.featured .news-card-img {
+    height: 280px;
+  }
+
+  .news-card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,22,40,0.7) 0%, transparent 60%);
+  }
+
+  .news-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    background: var(--gold);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .news-body { padding: 1.4rem; }
+
+  .news-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .news-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 0.7rem;
+  }
+
+  .news-card.featured .news-title {
+    font-size: 1.2rem;
+  }
+
+  .news-excerpt {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .news-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1.4rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .read-more {
+    font-size: 0.8rem;
+    color: var(--royal);
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+  .read-more:hover { gap: 0.6rem; }
+
+  .news-views {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ---- RESEARCH TABLE ---- */
+  .research-section { margin-bottom: 4rem; }
+
+  .research-filters {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .research-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .research-table thead {
+    background: linear-gradient(135deg, var(--navy), var(--royal));
+    color: white;
+  }
+
+  .research-table thead th {
+    padding: 1rem 1.4rem;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .research-table tbody tr {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.2s;
+  }
+
+  .research-table tbody tr:hover { background: rgba(26,58,107,0.04); }
+  .research-table tbody tr:last-child { border: none; }
+
+  .research-table td {
+    padding: 1.1rem 1.4rem;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    vertical-align: middle;
+  }
+
+  .research-table td:first-child { font-weight: 700; color: var(--navy); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .badge-blue { background: rgba(26,58,107,0.1); color: var(--royal); }
+  .badge-gold { background: rgba(201,162,39,0.15); color: #8b6914; }
+  .badge-green { background: rgba(16,185,129,0.1); color: #065f46; }
+
+  .action-btn {
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--royal);
+    background: transparent;
+    color: var(--royal);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .action-btn:hover { background: var(--royal); color: white; }
+
+  /* ---- CONTACT / INFO STRIP ---- */
+  .info-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .info-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+    border-radius: 16px;
+    padding: 1.8rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: attr(data-icon);
+    position: absolute;
+    left: -0.5rem;
+    bottom: -1rem;
+    font-size: 6rem;
+    opacity: 0.07;
+    line-height: 1;
+  }
+
+  .info-card-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  .info-card-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .info-card-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.3rem;
+  }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 550px;
+    width: 90%;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.06);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.12); }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--off-white);
+    transition: border-color 0.2s;
+    text-align: right;
+  }
+
+  .form-control:focus { outline: none; border-color: var(--royal); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--navy), var(--royal));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ---- ADD CONTENT BTN ---- */
+  .fab-container {
+    position: fixed;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-end;
+    z-index: 200;
+  }
+
+  .fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .fab:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+  .fab-main {
+    background: linear-gradient(135deg, var(--gold), #8b6914);
+    color: white;
+  }
+
+  .fab-sub {
+    background: linear-gradient(135deg, var(--navy), var(--royal));
+    color: white;
+    width: 46px;
+    height: 46px;
+    font-size: 1.1rem;
+  }
+
+  .fab-label {
+    background: var(--navy);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .fab-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .fab-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: all 0.3s;
+    overflow: hidden;
+    max-height: 0;
+  }
+
+  .fab-actions.open { max-height: 200px; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 3rem 1.5rem; gap: 2rem; }
+    .hero-title { font-size: 2.2rem; }
+    .news-grid { grid-template-columns: 1fr; }
+    .news-card.featured { grid-row: auto; }
+    .info-strip { grid-template-columns: 1fr; }
+    main { padding: 2rem 1rem; }
+    .research-table { font-size: 0.78rem; }
+    .research-table td, .research-table th { padding: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <div class="nav-logo">د. فتحي سالم</div>
+    <ul class="nav-links">
+      <li><a href="#news">الأخبار العلمية</a></li>
+      <li><a href="#research">أبحاث الطلاب</a></li>
+      <li><a href="#contact">التواصل</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-avatar">ف</div>
+    <div class="hero-text">
+      <div class="hero-badge">🎓 أستاذ جامعي ومشرف أكاديمي</div>
+      <h1 class="hero-title">الدكتور فتحي سالم</h1>
+      <p class="hero-subtitle">أستاذ متخصص في الإشراف على أبحاث التخرج ونشر الأخبار العلمية لطلابه</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" id="cnt-news">12</div>
+          <div class="stat-label">خبر علمي</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="cnt-research">28</div>
+          <div class="stat-label">بحث تخرج</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6</div>
+          <div class="stat-label">سنوات إشراف</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- NEWS SECTION -->
+  <section id="news" style="margin-bottom:4rem;">
+    <div class="section-header">
+      <div class="section-icon">📰</div>
+      <h2 class="section-title">الأخبار العلمية</h2>
+      <div class="section-line"></div>
+      <button class="action-btn" onclick="openModal('news')" style="flex-shrink:0;">+ إضافة خبر</button>
+    </div>
+
+    <div class="news-grid" id="newsGrid">
+      <!-- Featured -->
+      <div class="news-card featured">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);">
+          🔬
+          <span class="news-tag">مميز</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">📅 15 مايو 2025</div>
+          <div class="news-title">مؤتمر الابتكار العلمي الدولي 2025 — مشاركة متميزة لطلاب الدكتور فتحي</div>
+          <div class="news-excerpt">شارك عدد من طلاب الدكتور فتحي سالم في المؤتمر الدولي للابتكار العلمي المنعقد في القاهرة، وقدّموا أوراقاً بحثية في مجالات الذكاء الاصطناعي والهندسة الحيوية، وحصدوا تقديراً واسعاً من المحكمين الدوليين.</div>
+        </div>
+        <div class="news-footer">
+          <a href="#" class="read-more">قراءة المزيد ←</a>
+          <span class="news-views">👁 248 مشاهدة</span>
+        </div>
+      </div>
+
+      <!-- Small cards -->
+      <div class="news-card">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#1a3a6b,#2d5a9e);height:130px;">
+          🧪
+          <span class="news-tag">بحث</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">📅 3 يونيو 2025</div>
+          <div class="news-title">نتائج جديدة في أبحاث معالجة المياه</div>
+        </div>
+        <div class="news-footer">
+          <a href="#" class="read-more">تفاصيل ←</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-img" style="background:linear-gradient(135deg,#0d3d2f,#1a7a5a);height:130px;">
+          🏆
+          <span class="news-tag">جائزة</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">📅 20 أبريل 2025</div>
+          <div class="news-title">تكريم الطلاب المتميزين في الدفعة الـ 14</div>
+        </div>
+        <div class="news-footer">
+          <a href="#" class="read-more">تفاصيل ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH SECTION -->
+  <section id="research" class="research-section">
+    <div class="section-header">
+      <div class="section-icon">📚</div>
+      <h2 class="section-title">أبحاث التخرج</h2>
+      <div class="section-line"></div>
+      <button class="action-btn" onclick="openModal('research')" style="flex-shrink:0;">+ إضافة بحث</button>
+    </div>
+
+    <div class="research-filters">
+      <button class="filter-btn active" onclick="filterResearch('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterResearch('2025', this)">2025</button>
+      <button class="filter-btn" onclick="filterResearch('2024', this)">2024</button>
+      <button class="filter-btn" onclick="filterResearch('completed', this)">مكتمل</button>
+      <button class="filter-btn" onclick="filterResearch('progress', this)">جارٍ</button>
+    </div>
+
+    <table class="research-table" id="researchTable">
+      <thead>
+        <tr>
+          <th>اسم الطالب</th>
+          <th>عنوان البحث</th>
+          <th>التخصص</th>
+          <th>السنة</th>
+          <th>الحالة</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="researchBody">
+        <tr data-year="2025" data-status="completed">
+          <td>أحمد محمد علي</td>
+          <td>تطبيق الذكاء الاصطناعي في تشخيص الأمراض</td>
+          <td><span class="badge badge-blue">هندسة بيومطبية</span></td>
+          <td>2025</td>
+          <td><span class="badge badge-green">✅ مكتمل</span></td>
+          <td><button class="action-btn">عرض</button></td>
+        </tr>
+        <tr data-year="2025" data-status="progress">
+          <td>فاطمة الزهراء</td>
+          <td>نظام مراقبة جودة المياه بالاستشعار عن بُعد</td>
+          <td><span class="badge badge-blue">هندسة بيئية</span></td>
+          <td>2025</td>
+          <td><span class="badge badge-gold">🔄 جارٍ</span></td>
+          <td><button class="action-btn">عرض</button></td>
+        </tr>
+        <tr data-year="2024" data-status="completed">
+          <td>خالد إبراهيم</td>
+          <td>تصميم شبكات الطاقة الشمسية للمناطق النائية</td>
+          <td><span class="badge badge-blue">هندسة كهربائية</span></td>
+          <td>2024</td>
+          <td><span class="badge badge-green">✅ مكتمل</span></td>
+          <td><button class="action-btn">عرض</button></td>
+        </tr>
+        <tr data-year="2024" data-status="completed">
+          <td>مريم سعيد</td>
+          <td>نمذجة الأنظمة البيولوجية باستخدام Python</td>
+          <td><span class="badge badge-blue">بيوإنفورماتيك</span></td>
+          <td>2024</td>
+          <td><span class="badge badge-green">✅ مكتمل</span></td>
+          <td><button class="action-btn">عرض</button></td>
+        </tr>
+        <tr data-year="2025" data-status="progress">
+          <td>عمر يوسف</td>
+          <td>روبوت مساعد لذوي الاحتياجات الخاصة</td>
+          <td><span class="badge badge-blue">ميكاترونيك</span></td>
+          <td>2025</td>
+          <td><span class="badge badge-gold">🔄 جارٍ</span></td>
+          <td><button class="action-btn">عرض</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip" id="contact">
+    <div class="info-card" data-icon="📧">
+      <div class="info-card-label">البريد الإلكتروني</div>
+      <div class="info-card-value">f.salem@university.edu.ly</div>
+      <div class="info-card-sub">متاح للتواصل الأكاديمي</div>
+    </div>
+    <div class="info-card" data-icon="🏛">
+      <div class="info-card-label">القسم الأكاديمي</div>
+      <div class="info-card-value">كلية الهندسة</div>
+      <div class="info-card-sub">مكتب 204 — المبنى الرئيسي</div>
+    </div>
+    <div class="info-card" data-icon="⏰">
+      <div class="info-card-label">ساعات الاستقبال</div>
+      <div class="info-card-value">الأحد – الأربعاء</div>
+      <div class="info-card-sub">10:00 ص – 12:00 م</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2025 — <span>د. فتحي سالم</span> | الموقع الأكاديمي الرسمي</p>
+</footer>
+
+<!-- FAB -->
+<div class="fab-container">
+  <div class="fab-actions" id="fabActions">
+    <div class="fab-row">
+      <div class="fab-label">إضافة خبر</div>
+      <button class="fab fab-sub" onclick="openModal('news')">📰</button>
+    </div>
+    <div class="fab-row">
+      <div class="fab-label">إضافة بحث</div>
+      <button class="fab fab-sub" onclick="openModal('research')">📚</button>
+    </div>
+  </div>
+  <button class="fab fab-main" id="fabMain" onclick="toggleFab()">＋</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">إضافة محتوى</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  // ---- FAB ----
+  function toggleFab() {
+    const actions = document.getElementById('fabActions');
+    const btn = document.getElementById('fabMain');
+    actions.classList.toggle('open');
+    btn.textContent = actions.classList.contains('open') ? '✕' : '＋';
+  }
+
+  // ---- MODAL ----
+  function openModal(type) {
+    const overlay = document.getElementById('modalOverlay');
+    const title = document.getElementById('modalTitle');
+    const content = document.getElementById('modalContent');
+
+    if (type === 'news') {
+      title.textContent = '📰 إضافة خبر علمي جديد';
+      content.innerHTML = `
+        <div class="form-group">
+          <label class="form-label">عنوان الخبر</label>
+          <input class="form-control" id="newsTitle" placeholder="أدخل عنوان الخبر..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التاريخ</label>
+          <input class="form-control" id="newsDate" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التصنيف</label>
+          <select class="form-control" id="newsTag">
+            <option>بحث</option><option>مؤتمر</option><option>جائزة</option><option>نشاط</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">محتوى الخبر</label>
+          <textarea class="form-control" id="newsBody" rows="3" placeholder="اكتب تفاصيل الخبر..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="addNews()">✅ نشر الخبر</button>
+      `;
+    } else {
+      title.textContent = '📚 إضافة بحث تخرج';
+      content.innerHTML = `
+        <div class="form-group">
+          <label class="form-label">اسم الطالب</label>
+          <input class="form-control" id="rStudent" placeholder="الاسم الكامل..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">عنوان البحث</label>
+          <input class="form-control" id="rTitle" placeholder="عنوان بحث التخرج..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التخصص</label>
+          <input class="form-control" id="rField" placeholder="مثال: هندسة كهربائية..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">السنة</label>
+          <input class="form-control" id="rYear" type="number" value="2025" min="2020" max="2030" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">الحالة</label>
+          <select class="form-control" id="rStatus">
+            <option value="progress">جارٍ</option>
+            <option value="completed">مكتمل</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="addResearch()">✅ إضافة البحث</button>
+      `;
+    }
+
+    overlay.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  // ---- ADD NEWS ----
+  const colors = ['#0a1628,#1a3a6b','#1a3a6b,#2d5a9e','#0d3d2f,#1a7a5a','#3d1a0a,#8b3a1a','#1a0d3d,#5a1a8b'];
+  const emojis = ['🔬','🧬','💡','🏆','🧪','📡','⚗️','🌍'];
+  let newsCount = 3;
+
+  function addNews() {
+    const t = document.getElementById('newsTitle').value.trim();
+    const d = document.getElementById('newsDate').value;
+    const tag = document.getElementById('newsTag').value;
+    const body = document.getElementById('newsBody').value.trim();
+    if (!t) { alert('يرجى إدخال عنوان الخبر'); return; }
+
+    const grid = document.getElementById('newsGrid');
+    const color = colors[newsCount % colors.length];
+    const emoji = emojis[newsCount % emojis.length];
+    const dateStr = d ? new Date(d).toLocaleDateString('ar-EG', {year:'numeric',month:'long',day:'numeric'}) : 'اليوم';
+
+    const card = document.createElement('div');
+    card.className = 'news-card';
+    card.style.animation = 'fadeIn 0.5s ease';
+    card.innerHTML = `
+      <div class="news-card-img" style="background:linear-gradient(135deg,${color});height:130px;">
+        ${emoji}<span class="news-tag">${tag}</span>
+      </div>
+      <div class="news-body">
+        <div class="news-date">📅 ${dateStr}</div>
+        <div class="news-title">${t}</div>
+        ${body ? `<div class="news-excerpt" style="margin-top:0.5rem">${body}</div>` : ''}
+      </div>
+      <div class="news-footer">
+        <a href="#" class="read-more">قراءة المزيد ←</a>
+      </div>
+    `;
+    grid.appendChild(card);
+    newsCount++;
+    document.getElementById('cnt-news').textContent = newsCount + 9;
+    closeModal();
+  }
+
+  // ---- ADD RESEARCH ----
+  function addResearch() {
+    const student = document.getElementById('rStudent').value.trim();
+    const title = document.getElementById('rTitle').value.trim();
+    const field = document.getElementById('rField').value.trim();
+    const year = document.getElementById('rYear').value;
+    const status = document.getElementById('rStatus').value;
+    if (!student || !title) { alert('يرجى ملء الحقول المطلوبة'); return; }
+
+    const tbody = document.getElementById('researchBody');
+    const statusLabel = status === 'completed' ? '<span class="badge badge-green">✅ مكتمل</span>' : '<span class="badge badge-gold">🔄 جارٍ</span>';
+
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-year', year);
+    tr.setAttribute('data-status', status);
+    tr.style.animation = 'fadeIn 0.4s ease';
+    tr.innerHTML = `
+      <td>${student}</td>
+      <td>${title}</td>
+      <td><span class="badge badge-blue">${field || 'عام'}</span></td>
+      <td>${year}</td>
+      <td>${statusLabel}</td>
+      <td><button class="action-btn">عرض</button></td>
+    `;
+    tbody.prepend(tr);
+    document.getElementById('cnt-research').textContent = parseInt(document.getElementById('cnt-research').textContent) + 1;
+    closeModal();
+  }
+
+  // ---- FILTER RESEARCH ----
+  function filterResearch(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#researchBody tr').forEach(row => {
+      const year = row.getAttribute('data-year');
+      const status = row.getAttribute('data-status');
+      if (filter === 'all') row.style.display = '';
+      else if (filter === '2025' || filter === '2024') row.style.display = (year === filter) ? '' : 'none';
+      else row.style.display = (status === filter) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
